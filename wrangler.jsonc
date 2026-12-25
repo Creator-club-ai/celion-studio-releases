@@ -1,0 +1,8 @@
+{
+  // Cloudflare가 site/ 폴더를 빌드 없이 그대로 내보낸다. name은 Cloudflare 화면의 이름과 같아야 한다.
+  "$schema": "https://unpkg.com/wrangler/config-schema.json",
+  "name": "celion-studio-releases",
+  "compatibility_date": "2026-12-01",
+  "assets": { "directory": "./site" },
+  "workers_dev": true
+}

@@ -1,0 +1,190 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<title>Celion Studio 받기</title>
+<meta name="claude:search" content="Celion Studio 데스크톱 앱을 소개하고 내려받는 홈페이지. 가운데 제목 둘레에 흩어진 '레몬 도둑' 영화의 인물 사진들이 스크롤하면 앱 캔버스로 모이고, 스토리보드와 타임라인으로 옮겨 가 한 편이 된다. 3D 프리비즈, 여섯 가지 빛 비교, 카메라 조합이 이어지고 윈도우용과 맥용 받기 버튼이 있다.">
+<meta name="description" content="그림과 영상을 만들고, 캔버스에 잇고, 타임라인에서 한 편으로 뽑는 AI 영상 제작 앱. 윈도우용과 맥용.">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#0b0c0d">
+<link rel="canonical" href="https://celion.studio/">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://celion.studio/">
+<meta property="og:title" content="Celion Studio">
+<meta property="og:image" content="https://celion.studio/media/share.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta property="og:description" content="흩어진 장면을 한 편으로">
+<link rel="icon" href="media/icon.png">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/pretendard@1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.css" integrity="sha384-uR1wgObmx89ZQ4VVXHdzjbDJZ1PvBK01K+E3GebmaBKdZ87qRJvBWPoPbzWeEd5T" crossorigin="anonymous">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<a class="skip" href="#get">받기로 건너뛰기</a>
+<header id="bar">
+  <a href="#top" class="mark"><img src="media/icon.png" alt="" width="32" height="32">Celion Studio</a>
+  <a href="#get" class="pill"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="drop" d="M12 4v11m-4.8-4.6L12 15.2l4.8-4.8"/><path d="M5 20h14"/></svg>받기</a>
+</header>
+
+<main id="top">
+  <!-- 흩어진 장면들이 스크롤하면 앱 속 노드로 모이고, 스토리보드와 타임라인으로 옮겨 간다. 움직임은 page.js -->
+  <section id="stage">
+    <div id="view">
+      <div id="world" aria-hidden="true">
+        <canvas id="screen"></canvas>
+        <video id="film" data-file="media/film/film.mp4" poster="media/film/1.jpg" muted loop playsinline></video>
+      </div>
+
+      <div id="hello">
+        <h1>흩어진 장면을<br>한 편으로</h1>
+        <p>그림과 영상을 만들고, 이어 붙이고, 한 편으로 뽑는 일까지 한 앱에서 해요.</p>
+        <div class="gets">
+          <a class="key" data-get="windows" href="#get"><span>윈도우용 받기</span><i><svg viewBox="0 0 24 24" aria-hidden="true"><path class="drop" d="M12 4v11m-4.8-4.6L12 15.2l4.8-4.8"/><path d="M5 20h14"/></svg></i></a>
+          <a class="soft" data-get="mac" href="#get"><span>맥용 받기</span><i><svg viewBox="0 0 24 24" aria-hidden="true"><path class="drop" d="M12 4v11m-4.8-4.6L12 15.2l4.8-4.8"/><path d="M5 20h14"/></svg></i></a>
+        </div>
+      </div>
+
+      <article class="step">
+        <img src="media/canvas.webp" alt="Celion Studio의 캔버스. 샷 그림과 프롬프트, 영상이 선으로 이어져 있다" loading="lazy">
+        <h2>장면을 한 캔버스에 모아요</h2>
+        <p>그림, 프롬프트, 영상을 노드로 이어요. 어떤 그림이 어느 샷이 됐는지 선을 따라가면 보여요.</p>
+      </article>
+      <article class="step">
+        <img src="media/ask.webp" alt="Claude가 마지막 샷을 바꾸기 전에 지금 내용과 바꿀 내용을 나란히 보여 주며 묻는다" loading="lazy">
+        <h2>말로 시키고, 보고 정해요</h2>
+        <p>이미 있는 것을 바꿀 때는 전과 후를 나란히 보여 주고 물어봐요. 누른 것만 바뀌고, 언제든 되돌려요.</p>
+      </article>
+      <article class="step">
+        <img src="media/board.webp" alt="Celion Studio의 스토리보드. 샷 여덟 개가 순서대로 놓여 있다" loading="lazy">
+        <h2>샷이 순서대로 줄을 서요</h2>
+        <p>캔버스의 샷이 그대로 스토리보드가 돼요. 끌어서 순서를 바꾸고, 길이와 카메라를 적어 둬요.</p>
+      </article>
+      <article class="step">
+        <img src="media/timeline.webp" alt="Celion Studio의 타임라인. 샷 여덟 개가 이어져 있고 위에서 재생된다" loading="lazy">
+        <h2>이어 보고, 한 편으로 뽑아요</h2>
+        <p>샷마다 쓸 구간을 고르고 자막과 음악을 얹어요. 다 됐으면 mp4 파일 하나로 뽑아요.</p>
+      </article>
+    </div>
+  </section>
+
+  <section id="previz">
+    <div class="say">
+      <h2>만들기 전에<br>3D로 먼저 찍어 봐요</h2>
+      <p>인물과 물건, 카메라를 세워 두고 샷을 나눠 재생해 봐요. 마음에 들면 그대로 영상 만들기로 넘겨요.</p>
+    </div>
+    <div class="frame"><video data-src="media/previz.mp4" poster="media/previz.webp" muted loop playsinline aria-label="3D 프리비즈 화면. 거리에 마주 선 두 사람을 샷 네 개로 나눠 찍는 모습이 재생된다"></video></div>
+  </section>
+
+  <!-- 같은 골목, 같은 사람, 다른 빛. 누른 칸이 넓어진다 -->
+  <section id="light">
+    <div class="say">
+      <h2>빛만 바꿔도 다른 영화</h2>
+      <p>카메라와 렌즈, 앵글, 움직임, 빛, 룩을 그림으로 보고 골라요. 고른 것은 프롬프트에 알아서 들어가요.</p>
+    </div>
+    <div id="lights" role="group" aria-label="빛 고르기">
+      <button aria-pressed="false"><img src="media/presets/light-noon.webp" alt="머리 위에서 쏟아지는 한낮의 햇빛. 어깨에 비둘기를 얹고 골목에 선 남자" width="1141" height="961" loading="lazy"><span>한낮의 땡볕</span></button>
+      <button aria-pressed="true"><img src="media/presets/light-low-sun.webp" alt="등 뒤로 지는 낮은 해. 어깨에 비둘기를 얹고 골목에 선 남자" width="1141" height="961" loading="lazy"><span>낮은 해</span></button>
+      <button aria-pressed="false"><img src="media/presets/light-practical.webp" alt="가로등과 창문 불빛만 있는 밤. 어깨에 비둘기를 얹고 골목에 선 남자" width="1141" height="961" loading="lazy"><span>화면 안의 불빛만</span></button>
+      <button aria-pressed="false"><img src="media/presets/light-blue-hour.webp" alt="해 뜨기 전 푸른빛. 어깨에 비둘기를 얹고 골목에 선 남자" width="1141" height="961" loading="lazy"><span>푸른 새벽</span></button>
+      <button aria-pressed="false"><img src="media/presets/light-neon.webp" alt="분홍과 하늘색 네온이 비친 젖은 골목. 어깨에 비둘기를 얹고 골목에 선 남자" width="1141" height="961" loading="lazy"><span>네온</span></button>
+      <button aria-pressed="false"><img src="media/presets/light-haze.webp" alt="안개 사이로 내려오는 빛. 어깨에 비둘기를 얹고 골목에 선 남자" width="1141" height="961" loading="lazy"><span>안개 속 빛줄기</span></button>
+    </div>
+  </section>
+
+  <section id="mix">
+    <div class="say">
+      <h2>한 번 골라 움직임까지</h2>
+      <p>어울리는 카메라와 빛, 움직임을 묶어 두었어요. 골라 놓고 하나씩 바꿔도 돼요.</p>
+      <div id="turn">
+        <button aria-label="앞의 조합" disabled><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m14.5 6-6 6 6 6"/></svg></button>
+        <button aria-label="뒤의 조합"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9.5 6 6 6-6 6"/></svg></button>
+      </div>
+    </div>
+    <ul>
+      <li><div class="cut entrance"><img src="media/presets/mix-entrance.webp" alt="" width="1280" height="720" loading="lazy"></div><h3>주인공 등장</h3><p>낮게 돌며 우뚝 세워요</p></li>
+      <li><div class="cut chase"><img src="media/presets/mix-chase.webp" alt="" width="1280" height="720" loading="lazy"></div><h3>추격</h3><p>바닥에 붙어 함께 달려요</p></li>
+      <li><div class="cut night-walk"><img src="media/presets/mix-night-walk.webp" alt="" width="1280" height="720" loading="lazy"></div><h3>밤거리 산책</h3><p>네온 사이를 함께 걸어요</p></li>
+      <li><div class="cut commercial"><img src="media/presets/mix-commercial.webp" alt="" width="1280" height="720" loading="lazy"></div><h3>쨍한 광고</h3><p>깨끗한 빛, 빠른 로봇 팔</p></li>
+      <li><div class="cut vertigo"><img src="media/presets/mix-vertigo.webp" alt="" width="1280" height="720" loading="lazy"></div><h3>아찔한 순간</h3><p>인물은 그대로, 세상만 밀려나요</p></li>
+      <li><div class="cut blockbuster"><img src="media/presets/mix-blockbuster.webp" alt="" width="1280" height="720" loading="lazy"></div><h3>하늘에서 꽂히기</h3><p>드론이 내려와 스쳐 가요</p></li>
+    </ul>
+  </section>
+
+  <section id="own">
+    <article class="wide">
+      <div class="pic dials"><img src="media/dials.webp" alt="카메라, 렌즈, 조리개를 바퀴처럼 돌려 고르는 화면" loading="lazy"></div>
+      <h2>카메라를 손으로 돌려 골라요</h2>
+      <p>실제 카메라처럼 카메라, 렌즈, 조리개를 돌려 맞춰요. 어떻게 찍히는지도 바로 보여 줘요.</p>
+    </article>
+    <article>
+      <div class="pic bill"><img src="media/make.webp" alt="" loading="lazy"><img src="media/bill.webp" alt="만들기 전에 뜨는 견적. 모델과 길이, 개수, 금액이 적혀 있고 이 금액으로 만들기와 그만두기 버튼이 있다" loading="lazy"></div>
+      <h2>금액부터 보고 만들어요</h2>
+      <p>쓰던 생성 플랫폼 계정을 이어 앱 안에서 그림과 영상을 만들어요. 견적을 보고 누른 것만 만들어요.</p>
+    </article>
+    <article>
+      <div class="pic files">
+        <ul>
+          <li><img src="media/film/4.jpg" alt="" loading="lazy">샷 4.jpg</li>
+          <li><img src="media/film/5.jpg" alt="" loading="lazy">샷 5.jpg</li>
+          <li><img src="media/film/7.jpg" alt="" loading="lazy">샷 7.jpg</li>
+          <li><img src="media/film/6.jpg" alt="" loading="lazy">샷 6.jpg</li>
+          <li><img src="media/film/3.jpg" alt="" loading="lazy">샷 3.jpg</li>
+          <li><img src="media/film/2.jpg" alt="" loading="lazy">샷 2.jpg</li>
+        </ul>
+      </div>
+      <h2>편 하나가 폴더 하나예요</h2>
+      <p>그림과 영상은 내 컴퓨터의 편 폴더에 파일로 남아요. 앱이 없어도 열어 볼 수 있어요.</p>
+    </article>
+    <article class="wide">
+      <div class="pic talk"><img src="media/agents.webp" alt="설정의 AI 연결. Claude와 GPT가 연결되어 있고 모델과 생각의 깊이를 고른다" loading="lazy"></div>
+      <h2>쓰던 AI로 이어서 해요</h2>
+      <p>컴퓨터에 깔린 Claude Code나 OpenAI Codex를 불러 써요. 로그인은 각 회사의 화면에서 하고, Claude는 API 키로도 이을 수 있어요. 기획과 연출, 프롬프트를 돕는 스킬도 앱에 들어 있어요. AI 없이도 캔버스와 스토리보드는 그대로 쓸 수 있어요.</p>
+    </article>
+  </section>
+
+  <section id="get">
+    <div id="dawn">
+      <img src="media/film/last.webp" alt="" width="1920" height="1080" loading="lazy">
+      <h2>이제 첫 장면을<br>놓아 보세요</h2>
+    </div>
+    <div class="in">
+      <div id="cards">
+        <article data-os="windows">
+          <h3>윈도우</h3>
+          <p data-needs>윈도우 10, 11 (64비트)</p>
+          <a class="key" data-get="windows" href="#get"><span>윈도우용 받기</span><i><svg viewBox="0 0 24 24" aria-hidden="true"><path class="drop" d="M12 4v11m-4.8-4.6L12 15.2l4.8-4.8"/><path d="M5 20h14"/></svg></i></a>
+          <small data-facts></small>
+        </article>
+        <article data-os="mac">
+          <h3>맥</h3>
+          <p data-needs>macOS 14 이상</p>
+          <a class="key" data-get="mac" href="#get"><span>맥용 받기</span><i><svg viewBox="0 0 24 24" aria-hidden="true"><path class="drop" d="M12 4v11m-4.8-4.6L12 15.2l4.8-4.8"/><path d="M5 20h14"/></svg></i></a>
+          <small data-facts></small>
+        </article>
+      </div>
+      <p id="phone" hidden>휴대폰에는 설치할 수 없어요. 컴퓨터에서 이 주소를 열어 주세요. <button class="soft" id="copy">주소 복사하기</button></p>
+      <div id="first">
+        <details data-help="windows">
+          <summary>윈도우에서 처음 열 때 파란 경고 창이 떠요</summary>
+          <p>아직 서명하지 않은 설치 파일이라 윈도우가 한 번 확인해요. ‘추가 정보’를 누르고 ‘실행’을 누르면 설치가 이어져요.</p>
+        </details>
+        <details data-help="mac">
+          <summary>맥에서 처음 열 때 막혀요</summary>
+          <p>앱을 한 번 연 다음 시스템 설정의 ‘개인정보 보호 및 보안’으로 가서 ‘그래도 열기’를 누르고 로그인 암호를 넣어 주세요. 처음 한 번만 하면 돼요.</p>
+        </details>
+        <details>
+          <summary>Claude나 GPT를 쓰려면 무엇이 필요한가요</summary>
+          <p>Claude는 Claude Code, GPT는 OpenAI Codex가 컴퓨터에 깔려 있어야 하고 각자의 계정으로 로그인해요. 사용량은 그 계정에서 나가요.</p>
+        </details>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <p>Celion Studio <span data-version></span></p>
+  <p>예시 영화 ‘레몬 도둑’과 인물 사진은 Seedream으로 만들었고 실제 인물이 아니에요. 영상은 그 사진을 움직여 이은 것이에요. 대화와 금액도 예시예요. Celion Studio는 Anthropic, OpenAI와 제휴하거나 보증받은 앱이 아니에요.</p>
+</footer>
+<div id="toast" role="status"></div>
+<script src="page.js"></script>
+</body>
+</html>

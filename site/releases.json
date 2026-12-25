@@ -1,0 +1,19 @@
+{
+  "repo": "Creator-club-ai/celion-studio-releases",
+  "live": true,
+  "version": "0.10.0",
+  "windows": {
+    "url": null,
+    "ready": true,
+    "size": "7.6MB",
+    "needs": "윈도우 10, 11 (64비트)",
+    "signed": false
+  },
+  "mac": {
+    "url": null,
+    "ready": false,
+    "size": null,
+    "needs": "macOS 14 이상 (애플 실리콘, 인텔)",
+    "signed": false
+  }
+}
