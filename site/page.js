@@ -48,11 +48,12 @@ function fillReleases(release) {
     const { url, ready, size, needs, signed } = release[os];
     const card = $(`[data-os=${os}]`);
     card.querySelector('[data-needs]').textContent = needs;
-    card.querySelector('[data-facts]').textContent = !ready ? '' : url ? [`버전 ${release.version}`, size].filter(Boolean).join(' · ') : '설치 파일을 준비하고 있어요';
+    card.querySelector('[data-facts]').textContent = !ready || !url ? '' : [`버전 ${release.version}`, size].filter(Boolean).join(', ');
     $(`[data-help=${os}]`).hidden = signed || !ready || !url;
     for (const button of $$(`[data-get=${os}]`)) {
       button.querySelector('span').textContent = `${name} ${!ready ? '준비 중' : url ? '받기' : '곧 공개'}`;
       button.classList.toggle('wait', !ready);
+      button.classList.toggle('soon', ready && !url);
       if (!ready) button.removeAttribute('href');
       else if (url) button.href = url;
       else {
@@ -72,7 +73,7 @@ function fillReleases(release) {
     $('#cards').append($('[data-os=windows]'));
   }
 }
-// 받기 칸이 보이면 위 막대의 '받기'는 물러난다. 흰 버튼은 한 화면에 하나다.
+// 받기 칸이 보이면 위 막대의 '받기'는 물러난다. 노란 버튼은 한 화면에 하나다.
 new IntersectionObserver(([entry]) => $('#bar').classList.toggle('there', entry.isIntersecting)).observe($('#cards'));
 $('#phone').hidden = !onPhone;
 $('#copy').addEventListener('click', () => {
