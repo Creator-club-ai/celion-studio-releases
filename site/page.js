@@ -6,8 +6,8 @@ const mix = (a, b, t) => a + (b - a) * t;
 const ease = (t) => t * t * (3 - 2 * t);
 const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-// ---- 받기. 공개한 뒤에는 GitHub의 최신 릴리스를 읽어 버튼이 저절로 새 버전을 가리킨다 ----
-const NAMES = { windows: '윈도우용', mac: '맥용' };
+// ---- Downloads. Once public, the buttons follow GitHub's latest release by themselves ----
+const NAMES = { windows: 'Windows', mac: 'Mac' };
 const agent = navigator.userAgent;
 const onPhone = /Android|iPhone|iPad/.test(agent) || (/Mac/.test(agent) && navigator.maxTouchPoints > 1);
 const mine = /Mac/.test(agent) && !onPhone ? 'mac' : 'windows';
@@ -21,7 +21,7 @@ function toast(text) {
 }
 
 const ENDS = { windows: /setup\.exe$/i, mac: /\.dmg$/i };
-/** 최신 릴리스의 버전과 설치 파일을 채운다. 릴리스가 아직 없으면 '곧 공개'로 두고, 읽지 못하면 릴리스 화면으로 보낸다. */
+/** 최신 릴리스의 버전과 설치 파일을 채운다. 릴리스가 아직 없으면 'Coming soon'으로 두고, 읽지 못하면 릴리스 화면으로 보낸다. */
 async function findLatest(release) {
   if (!release.live) return release;
   const page = `https://github.com/${release.repo}/releases/latest`;
@@ -48,10 +48,10 @@ function fillReleases(release) {
     const { url, ready, size, needs, signed } = release[os];
     const card = $(`[data-os=${os}]`);
     card.querySelector('[data-needs]').textContent = needs;
-    card.querySelector('[data-facts]').textContent = !ready || !url ? '' : [`버전 ${release.version}`, size].filter(Boolean).join(', ');
+    card.querySelector('[data-facts]').textContent = !ready || !url ? '' : [`Version ${release.version}`, size].filter(Boolean).join(', ');
     $(`[data-help=${os}]`).hidden = signed || !ready || !url;
     for (const button of $$(`[data-get=${os}]`)) {
-      button.querySelector('span').textContent = `${name} ${!ready ? '준비 중' : url ? '받기' : '곧 공개'}`;
+      button.querySelector('span').textContent = !ready ? `${name} version in progress` : url ? `Download for ${name}` : `Coming soon for ${name}`;
       button.classList.toggle('wait', !ready);
       button.classList.toggle('soon', ready && !url);
       if (!ready) button.removeAttribute('href');
@@ -59,7 +59,7 @@ function fillReleases(release) {
       else {
         button.addEventListener('click', (event) => {
           event.preventDefault();
-          toast('설치 파일을 준비하고 있어요. 나오면 이 버튼으로 바로 받을 수 있어요.');
+          toast('The installer isn’t out yet. This button will download it once it is.');
         });
       }
     }
@@ -73,14 +73,14 @@ function fillReleases(release) {
     $('#cards').append($('[data-os=windows]'));
   }
 }
-// 받기 칸이 보이면 위 막대의 '받기'는 물러난다. 노란 버튼은 한 화면에 하나다.
+// The top bar's button steps back once the download section shows, so only one white button is on screen.
 new IntersectionObserver(([entry]) => $('#bar').classList.toggle('there', entry.isIntersecting)).observe($('#cards'));
 $('#phone').hidden = !onPhone;
 $('#copy').addEventListener('click', () => {
   const link = location.href.split('#')[0];
-  navigator.clipboard.writeText(link).then(() => toast('주소를 복사했어요.'), () => toast(link));
+  navigator.clipboard.writeText(link).then(() => toast('Link copied.'), () => toast(link));
 });
-fetch('releases.json').then((r) => r.json()).then(findLatest).then(fillReleases).catch(() => toast('받을 수 있는 버전을 읽지 못했어요. 새로 고침해 주세요.'));
+fetch('releases.json').then((r) => r.json()).then(findLatest).then(fillReleases).catch(() => toast('Couldn’t load the downloads. Refresh the page to try again.'));
 
 // ---- 화면에 들어온 영상만 불러와 돌린다 ----
 /** 통째로 받아서 건다. 올리는 곳(Cloudflare)이 영상을 조각으로 내주지 않아, 주소를 바로 걸면 사파리에서 재생되지 않는다. */
@@ -147,12 +147,12 @@ if (!calm) fetch('media/layout.json').then((r) => r.json()).then(startStage).cat
 
 /** 첫 화면에 흩어진 자리. [가운데 x, 가운데 y, 너비, 가까운 정도]. 앞의 셋은 화면 크기를 1로 본다. */
 const WIDE = [
-  [0.125, 0.235, 0.315, 1], [0.4, 0.125, 0.19, 0.45], [0.885, 0.255, 0.3, 0.9], [0.075, 0.645, 0.215, 0.5],
+  [0.088, 0.17, 0.235, 1], [0.4, 0.118, 0.19, 0.45], [0.93, 0.18, 0.235, 0.9], [0.075, 0.645, 0.215, 0.5],
   [0.632, 0.1, 0.165, 0.4], [0.935, 0.675, 0.22, 0.55], [0.275, 0.925, 0.24, 0.8], [0.69, 0.94, 0.29, 1],
 ];
 const TALL = [
   [0.27, 0.175, 0.6, 1], [0.83, 0.115, 0.34, 0.35], [0.8, 0.255, 0.5, 0.9], [0.09, 0.29, 0.3, 0.5],
-  [0.12, 0.775, 0.42, 0.4], [0.9, 0.795, 0.44, 0.55], [0.17, 0.945, 0.46, 0.7], [0.68, 0.925, 0.64, 1],
+  [0.1, 0.812, 0.42, 0.4], [0.9, 0.832, 0.44, 0.55], [0.17, 0.945, 0.46, 0.7], [0.68, 0.925, 0.64, 1],
 ];
 
 function startStage(layout) {
@@ -192,12 +192,12 @@ function startStage(layout) {
     const captions = Math.max(...steps.map((e) => e.offsetHeight)) - 78;
     const top = 74;
     const box = { x: wide ? 24 : 10, y: top, w: W - (wide ? 48 : 20), h: Math.max(200, H - captions - top) };
-    const pane = layout.ask.pane;
+    const [nx, ny, nw, nh] = layout.canvas.nodes;
     cameras = [
-      aim(wide ? [0.05, 0.22, 0.64, 0.53] : [0.055, 0.25, 0.215, 0.48], box),
-      aim(wide ? [0, 0, 1, 0.97] : [pane[0], 0.25, pane[2], 0.75], box),
-      aim(wide ? [0, 0, 1, 0.92] : [0.005, 0.15, 0.35, 0.54], box),
-      aim(wide ? [0, 0, 1, 1] : [0.005, 0.05, 0.69, 0.93], box),
+      aim(wide ? [nx - 0.02, ny - 0.03, nw + 0.04, nh + 0.06] : [nx - 0.015, ny - 0.02, 0.215, nh + 0.03], box),
+      aim(wide ? [0, 0, 1, 1] : [0, 0.08, 0.325, 0.66], box),
+      aim(wide ? [0, 0, 1, 0.8] : [0.005, 0.17, 0.5, 0.61], box),
+      aim(wide ? [0, 0, 1, 1] : [0.19, 0.03, 0.62, 0.93], box),
     ];
     // 세로로 긴 창에서는 위아래로, 넓은 창에서는 둘레로 흩어 놓는다.
     scatter = (W / H < 0.95 ? TALL : WIDE).map(([x, y, w, near]) => {

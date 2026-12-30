@@ -1,20 +1,25 @@
-/* 색은 app/DESIGN.md를 따른다. 버튼은 홈페이지만의 것이고 아래 "버튼"에 모여 있다. */
+/* Colours follow app/DESIGN.md. Buttons belong to the homepage alone and are gathered under "Buttons".
+   Headings and buttons use --display. It is Coolvetica from the owner's
+   Adobe Fonts web project (use.typekit.net/tag2ikp.css); Adobe forbids hosting the file here. If their subscription ends, Inter Tight shows. */
+@font-face { font-family: 'Inter Tight'; src: url(fonts/inter-tight.woff2) format('woff2'); font-weight: 100 900; font-display: swap; }
 :root {
   color-scheme: dark;
   --bg: #0b0c0d; --panel: #131416; --text: #f4f4f5; --dim: #94969b; --line: #ffffff12;
   --w5: #ffffff0d; --w10: #ffffff1a; --accent: #3d8bff;
   --lemon: #ffd21f; --ink: #171200;
+  --body: 'Inter Tight', 'Helvetica Neue', Arial, sans-serif; --display: 'coolvetica', var(--body);
   --move: cubic-bezier(0.2, 0.8, 0.2, 1);
   --side: clamp(20px, 5vw, 76px);
 }
 * { box-sizing: border-box; min-width: 0; }
 html { background: var(--bg); }
 ::selection { background: var(--lemon); color: var(--ink); }
-body { margin: 0; background: var(--bg); color: var(--text); font: 400 17px/1.6 'Pretendard Variable', Pretendard, 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif; letter-spacing: -0.01em; word-break: keep-all; overflow-x: clip; -webkit-font-smoothing: antialiased; }
+body { margin: 0; background: var(--bg); color: var(--text); font: 400 18px/1.5 var(--body); letter-spacing: 0.002em; overflow-x: clip; -webkit-font-smoothing: antialiased; }
 h1, h2, h3, p { margin: 0; text-wrap: pretty; }
-h1, h2 { font-weight: 700; letter-spacing: -0.04em; line-height: 1.14; text-wrap: balance; }
-h1 { font-size: clamp(50px, min(8vw, 14.5vh), 132px); line-height: 1.04; letter-spacing: -0.055em; }
-h2 { font-size: clamp(32px, 4.4vw, 64px); }
+h1, h2, h3 { font-family: var(--display); font-weight: 400; }
+h1, h2 { letter-spacing: -0.012em; line-height: 1; text-wrap: balance; }
+h1 { font-size: clamp(34px, min(9.4vw, 11vh), min(128px, max(92px, 6.4vw))); line-height: 0.98; }
+h2 { font-size: clamp(38px, 5.2vw, 80px); }
 a { color: inherit; text-decoration: none; }
 img, video { display: block; }
 button { font: inherit; color: inherit; border: 0; cursor: pointer; }
@@ -22,23 +27,24 @@ button { font: inherit; color: inherit; border: 0; cursor: pointer; }
 .skip { position: fixed; z-index: 9; top: -60px; left: 16px; padding: 10px 16px; border-radius: 10px; background: var(--text); color: #0e0e0e; }
 .skip:focus { top: 16px; }
 
-/* 버튼. 아래에서 빛이 올라오는 알약이다. 노란 것(.key)은 한 화면에 한 가지 일에만 쓰고, 나머지(.soft, .pill)는 어두운 유리로 물러난다. */
-.key, .soft, .pill { position: relative; display: inline-flex; align-items: center; justify-content: center; gap: 10px; border-radius: 999px; font-weight: 650; letter-spacing: -0.02em; white-space: nowrap; transition: scale 0.15s var(--move); }
+/* Buttons. A pill lit from above, with a soft shade at the bottom that clears on hover. White (.key) is for one job per screen; the rest (.soft, .pill) step back in dark. */
+.key, .soft, .pill { position: relative; display: inline-flex; align-items: center; justify-content: center; gap: 10px; border-radius: 999px; font-family: var(--display); font-weight: 600; letter-spacing: -0.01em; white-space: nowrap; transition: scale 0.15s var(--move); }
 .key:active, .soft:active, .pill:active { scale: 0.97; }
-.key { --rise: 110%; min-height: 62px; padding: 0 34px; font-size: 20px; }
-.key, #bar.down:not(.there) .pill { color: var(--ink); background: linear-gradient(#ffffff26, transparent 50%), radial-gradient(60% var(--rise, 110%) at 50% 120%, #fffde8, transparent), var(--lemon); box-shadow: inset 0 0 0 0.5px #fff6a066, inset 0 1px #ffffff80, inset 0 -1px #fffbd080, inset 0 8px 14px #d99a0030; }
+.key { --rise: 110%; min-height: 52px; padding: 0 26px; font-size: 17px; }
+.key, #bar.down:not(.there) .pill { color: #0b0c0d; background: radial-gradient(75% var(--rise, 110%) at 50% 130%, #fff, transparent), linear-gradient(#fff 35%, #d5d8de); box-shadow: inset 0 1px #fff, inset 0 -1px #ffffffb3, 0 6px 18px -8px #0008; }
 @property --rise { syntax: '<percentage>'; inherits: false; initial-value: 110%; }
 .key { transition: scale 0.15s var(--move), --rise 0.35s var(--move); }
-.key:hover { --rise: 175%; }
-.key svg, .pill svg { display: block; width: 24px; height: 24px; margin-right: -4px; fill: none; stroke: currentColor; stroke-width: 2.3; stroke-linecap: round; stroke-linejoin: round; }
+.key:hover { --rise: 260%; }
+.key svg, .pill svg { display: block; width: 20px; height: 20px; margin-right: -4px; fill: none; stroke: currentColor; stroke-width: 2.3; stroke-linecap: round; stroke-linejoin: round; }
 .soft, .pill { background: linear-gradient(#ffffff14, transparent), #2b2d31e6; box-shadow: inset 0 1px #ffffff29, inset 0 -1px #ffffff14, 0 4px 4px -2px #0003; }
-.soft { min-height: 56px; padding: 0 28px; font-size: 18px; }
+.soft { min-height: 48px; padding: 0 22px; font-size: 16px; }
 .soft:hover, .pill:hover { background: linear-gradient(#ffffff1f, transparent), #3a3d42; }
 .soft i, .wait i, .soon i { display: none; }
 /* 아직 받을 수 없으면 버튼처럼 보이지 않게 글만 둔다 */
 .wait, .wait:hover { min-height: 0; padding: 0; font-size: 17px; font-weight: 500; letter-spacing: -0.01em; color: #ffffffc7; background: none; box-shadow: none; }
-.pill { gap: 6px; height: 44px; padding: 0 18px 0 14px; font-size: 16px; }
-.pill svg { width: 19px; height: 19px; margin: 0; }
+.pill { gap: 6px; height: 40px; padding: 0 16px 0 12px; font-size: 15px; }
+.pill::after { content: ''; position: absolute; inset: -4px 0; }
+.pill svg { width: 17px; height: 17px; margin: 0; }
 .gets { display: flex; flex-wrap: wrap; align-items: center; gap: 24px; }
 .gets:has(.wait) { flex-direction: column; gap: 18px; }
 
@@ -46,7 +52,7 @@ button { font: inherit; color: inherit; border: 0; cursor: pointer; }
 #bar::before { content: ''; position: absolute; z-index: -1; inset: 0 0 -26px; background: linear-gradient(#0b0c0df2 30%, transparent); opacity: 0; transition: opacity 0.25s; }
 #bar.down::before { opacity: 1; }
 #bar > * { pointer-events: auto; }
-.mark { display: flex; align-items: center; gap: 11px; font-size: 18px; font-weight: 700; min-height: 44px; }
+.mark { display: flex; align-items: center; gap: 11px; font: 600 18px var(--display); letter-spacing: -0.02em; min-height: 44px; }
 .mark img { border-radius: 8px; }
 
 /* 움직이는 무대. page.js가 없거나 움직임 줄이기를 켰으면 아래로 쌓인다. */
@@ -55,11 +61,11 @@ button { font: inherit; color: inherit; border: 0; cursor: pointer; }
 #world::after { content: ''; position: absolute; inset: 0; background: linear-gradient(#0b0c0db3, #0b0c0d80 60%, var(--bg)); }
 #screen, #film { display: none; }
 #hello { position: relative; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: clamp(18px, 2.6vh, 26px); height: 100svh; min-height: 560px; padding: 72px var(--side) 40px; text-align: center; }
-#hello p { max-width: 25em; font-size: clamp(17px, 1.45vw, 21px); line-height: 1.55; color: #ffffffc7; text-wrap: balance; }
+#hello p { max-width: 25em; font-size: clamp(17px, 1.45vw, 25px); line-height: 1.5; color: #ffffffc7; text-wrap: balance; }
 #hello .gets { justify-content: center; margin-top: 10px; }
 .step { z-index: 1; padding: 76px var(--side) 0; text-align: center; }
 .step img { width: min(100%, 1240px); height: auto; margin: 0 auto 32px; border-radius: 16px; }
-.step p { max-width: 46em; margin: 8px auto 0; color: var(--dim); font-size: 18px; }
+.step p { max-width: 46em; margin: 8px auto 0; color: var(--dim); font-size: 18px; text-wrap: balance; }
 
 .live #stage { height: 760svh; }
 .live #view { position: sticky; top: 0; height: 100svh; overflow: hidden; }
@@ -72,7 +78,7 @@ button { font: inherit; color: inherit; border: 0; cursor: pointer; }
 .live #hello .gets { pointer-events: auto; }
 .live .step { position: absolute; inset: auto 0 0; padding: 80px var(--side) clamp(20px, 3.6vh, 44px); background: linear-gradient(transparent, #0b0c0de6 34%, var(--bg)); opacity: 0; }
 .live .step img { display: none; }
-.live .step h2 { font-size: clamp(27px, 3vw, 44px); }
+.live .step h2 { font-size: clamp(30px, 3.6vw, 54px); }
 
 .say { display: grid; gap: 14px; }
 .say p { max-width: 32em; text-wrap: balance; font-size: clamp(17px, 1.3vw, 19px); color: var(--dim); }
@@ -137,7 +143,7 @@ button { font: inherit; color: inherit; border: 0; cursor: pointer; }
 #own { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 14px; padding: clamp(110px, 17vh, 190px) var(--side); }
 #own article { grid-column: span 2; display: flex; flex-direction: column; height: clamp(540px, 47vw, 760px); border-radius: 24px; overflow: hidden; }
 #own .angle, #own .talk { grid-column: span 3; }
-#own h2 { padding: 34px 36px 0; font-size: clamp(26px, 2.35vw, 38px); line-height: 1.24; }
+#own h2 { padding: 36px 36px 0; font-size: clamp(30px, 2.9vw, 46px); line-height: 1.02; }
 #own article > p { padding: 10px 36px 0; max-width: 38em; color: #ffffffe0; }
 #own .pic { position: relative; flex: 1; min-height: 0; margin-top: 30px; }
 #own .angle { background: #b23c12; }
@@ -157,7 +163,7 @@ button { font: inherit; color: inherit; border: 0; cursor: pointer; }
 #dawn img { position: absolute; top: 7%; width: 100%; height: 100%; object-fit: cover; object-position: 38% 100%; }
 #dawn::after { content: ''; position: absolute; inset: 0; background: linear-gradient(var(--bg) 7%, #0b0c0d66 16%, transparent 30%, transparent 78%, var(--bg) 99%); }
 #last { position: absolute; z-index: 1; inset: 0 var(--side) auto; padding-top: clamp(96px, 13svh, 150px); text-align: center; }
-#last h2 { font-size: clamp(38px, 5.4vw, 84px); line-height: 1.1; }
+#last h2 { font-size: clamp(42px, 6.6vw, 104px); }
 #cards { display: flex; justify-content: center; align-items: flex-start; gap: 10px 44px; margin-top: clamp(24px, 3.6svh, 36px); }
 #cards:has(.wait) { flex-direction: column; align-items: center; }
 #cards p { margin-top: 14px; font-size: 16px; line-height: 1.5; }
@@ -203,9 +209,9 @@ footer p:first-child { color: var(--text); font-weight: 600; margin-bottom: 6px;
   .angle .pic img { left: 22px; width: 150%; }
   .talk .pic img { left: 22px; right: auto; width: 150%; max-width: none; border-radius: 14px 0 0; }
   #hello .gets { width: 100%; }
-  .key { min-height: 60px; font-size: 19px; }
+  .key { min-height: 52px; font-size: 17px; }
   #hello .gets { flex-direction: column; gap: 14px; margin-bottom: -44px; }
-  #hello .soft { min-height: 48px; }
+  #hello .soft.wait { min-height: 0; }
   #last { padding-top: 104px; }
   #cards { flex-direction: column; align-items: center; }
   .step p { font-size: 16px; }
