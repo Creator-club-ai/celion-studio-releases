@@ -6,8 +6,20 @@ const mix = (a, b, t) => a + (b - a) * t;
 const ease = (t) => t * t * (3 - 2 * t);
 const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
 
+// The Korean page (ko/index.html) shares this file: files are found from here, and only the words and app pictures differ.
+const korean = document.documentElement.lang === 'ko';
+const root = new URL('.', document.currentScript.src);
+const say = korean
+  ? {
+      names: { windows: '윈도우용', mac: '맥용' }, working: (name) => `${name} 준비 중`, get: (name) => `${name} 받기`, soon: (name) => `${name} 곧 공개`,
+      version: (n) => `버전 ${n}`, notYet: '설치 파일을 준비하고 있어요. 나오면 이 버튼으로 바로 받을 수 있어요.', copied: '주소를 복사했어요.', failed: '받을 수 있는 버전을 읽지 못했어요. 새로 고침해 주세요.',
+    }
+  : {
+      names: { windows: 'Windows', mac: 'Mac' }, working: (name) => `${name} version in progress`, get: (name) => `Download for ${name}`, soon: (name) => `Coming soon for ${name}`,
+      version: (n) => `Version ${n}`, notYet: 'The installer isn’t out yet. This button will download it once it is.', copied: 'Link copied.', failed: 'Couldn’t load the downloads. Refresh the page to try again.',
+    };
+
 // ---- Downloads. Once public, the buttons follow GitHub's latest release by themselves ----
-const NAMES = { windows: 'Windows', mac: 'Mac' };
 const agent = navigator.userAgent;
 const onPhone = /Android|iPhone|iPad/.test(agent) || (/Mac/.test(agent) && navigator.maxTouchPoints > 1);
 const mine = /Mac/.test(agent) && !onPhone ? 'mac' : 'windows';
@@ -21,7 +33,7 @@ function toast(text) {
 }
 
 const ENDS = { windows: /setup\.exe$/i, mac: /\.dmg$/i };
-/** 최신 릴리스의 버전과 설치 파일을 채운다. 릴리스가 아직 없으면 'Coming soon'으로 두고, 읽지 못하면 릴리스 화면으로 보낸다. */
+/** Fills in the newest release's version and installers. With no release yet it stays 'Coming soon'; if GitHub can't be read, the buttons go to the releases page. */
 async function findLatest(release) {
   if (!release.live) return release;
   const page = `https://github.com/${release.repo}/releases/latest`;
@@ -31,27 +43,26 @@ async function findLatest(release) {
     if (!reply.ok) throw new Error(reply.status);
     const latest = await reply.json();
     release.version = latest.tag_name.replace(/^v/, '');
-    for (const os of Object.keys(NAMES)) {
+    for (const os of Object.keys(say.names)) {
       const file = latest.assets.find(({ name }) => ENDS[os].test(name));
       if (file) Object.assign(release[os], { ready: true, url: file.browser_download_url, size: `${(file.size / 1e6).toFixed(1)}MB` });
       else if (release[os].ready) release[os].url = page;
     }
   } catch {
-    for (const os of Object.keys(NAMES)) if (release[os].ready) release[os].url = page;
+    for (const os of Object.keys(say.names)) if (release[os].ready) release[os].url = page;
   }
   return release;
 }
 
 function fillReleases(release) {
   $('[data-version]').textContent = release.windows.url || release.mac.url ? release.version : '';
-  for (const [os, name] of Object.entries(NAMES)) {
-    const { url, ready, size, needs, signed } = release[os];
+  for (const [os, name] of Object.entries(say.names)) {
+    const { url, ready, size, signed } = release[os];
     const card = $(`[data-os=${os}]`);
-    card.querySelector('[data-needs]').textContent = needs;
-    card.querySelector('[data-facts]').textContent = !ready || !url ? '' : [`Version ${release.version}`, size].filter(Boolean).join(', ');
+    card.querySelector('[data-facts]').textContent = !ready || !url ? '' : [say.version(release.version), size].filter(Boolean).join(', ');
     $(`[data-help=${os}]`).hidden = signed || !ready || !url;
     for (const button of $$(`[data-get=${os}]`)) {
-      button.querySelector('span').textContent = !ready ? `${name} version in progress` : url ? `Download for ${name}` : `Coming soon for ${name}`;
+      button.querySelector('span').textContent = (!ready ? say.working : url ? say.get : say.soon)(name);
       button.classList.toggle('wait', !ready);
       button.classList.toggle('soon', ready && !url);
       if (!ready) button.removeAttribute('href');
@@ -59,7 +70,7 @@ function fillReleases(release) {
       else {
         button.addEventListener('click', (event) => {
           event.preventDefault();
-          toast('The installer isn’t out yet. This button will download it once it is.');
+          toast(say.notYet);
         });
       }
     }
@@ -78,9 +89,9 @@ new IntersectionObserver(([entry]) => $('#bar').classList.toggle('there', entry.
 $('#phone').hidden = !onPhone;
 $('#copy').addEventListener('click', () => {
   const link = location.href.split('#')[0];
-  navigator.clipboard.writeText(link).then(() => toast('Link copied.'), () => toast(link));
+  navigator.clipboard.writeText(link).then(() => toast(say.copied), () => toast(link));
 });
-fetch('releases.json').then((r) => r.json()).then(findLatest).then(fillReleases).catch(() => toast('Couldn’t load the downloads. Refresh the page to try again.'));
+fetch(new URL('releases.json', root)).then((r) => r.json()).then(findLatest).then(fillReleases).catch(() => toast(say.failed));
 
 // ---- 화면에 들어온 영상만 불러와 돌린다 ----
 /** 통째로 받아서 건다. 올리는 곳(Cloudflare)이 영상을 조각으로 내주지 않아, 주소를 바로 걸면 사파리에서 재생되지 않는다. */
@@ -143,7 +154,7 @@ row.addEventListener('scroll', () => {
 
 // ---- 무대. 흩어진 장면이 앱 캔버스로 모이고, 스토리보드를 거쳐 타임라인에서 한 편이 된다 ----
 const film = $('#film');
-if (!calm) fetch('media/layout.json').then((r) => r.json()).then(startStage).catch(() => {});
+if (!calm) fetch(new URL(`media/${korean ? 'ko/' : ''}layout.json`, root)).then((r) => r.json()).then(startStage).catch(() => {});
 
 /** 첫 화면에 흩어진 자리. [가운데 x, 가운데 y, 너비, 가까운 정도]. 앞의 셋은 화면 크기를 1로 본다. */
 const WIDE = [
@@ -165,10 +176,10 @@ function startStage(layout) {
   const load = (src) => {
     const image = new Image();
     image.onload = () => draw();
-    image.src = src;
+    image.src = new URL(src, root);
     return image;
   };
-  const screens = Object.fromEntries(['canvas', 'ask', 'board', 'timeline'].map((name) => [name, load(`media/${name}.webp`)]));
+  const screens = Object.fromEntries(['canvas', 'ask', 'board', 'timeline'].map((name) => [name, load(`media/${korean ? 'ko/' : ''}${name}.webp`)]));
   const shots = layout.canvas.shots.map((_, i) => load(`media/film/${i + 1}.jpg`));
 
   let wide, W, H, dpr, cameras, scatter;

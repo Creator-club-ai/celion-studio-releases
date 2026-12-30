@@ -6,14 +6,12 @@
     "url": null,
     "ready": true,
     "size": "7.6MB",
-    "needs": "Windows 10 or 11, 64-bit. In Korean for now",
     "signed": false
   },
   "mac": {
     "url": null,
     "ready": false,
     "size": null,
-    "needs": "macOS 14 or later, Apple silicon or Intel",
     "signed": false
   }
 }
