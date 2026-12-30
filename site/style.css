@@ -1,4 +1,4 @@
-/* Colours follow app/DESIGN.md. Buttons belong to the homepage alone and are gathered under "Buttons".
+/* Colours follow DESIGN.md. Buttons belong to the homepage alone and are gathered under "Buttons".
    Headings and buttons use --display. It is Coolvetica from the owner's
    Adobe Fonts web project (use.typekit.net/tag2ikp.css); Adobe forbids hosting the file here. If their subscription ends, Inter Tight shows. */
 @font-face { font-family: 'Inter Tight'; src: url(fonts/inter-tight.woff2) format('woff2'); font-weight: 100 900; font-display: swap; }
@@ -11,6 +11,12 @@
   --move: cubic-bezier(0.2, 0.8, 0.2, 1);
   --side: clamp(20px, 5vw, 76px);
 }
+/* Korean pages. Coolvetica has no Korean letters, so only the name in the bar keeps it. */
+:root:lang(ko) { --body: 'Pretendard Variable', 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif; --display: var(--body); }
+:lang(ko) body { word-break: keep-all; letter-spacing: -0.01em; }
+:lang(ko) :is(h1, h2, h3) { font-weight: 700; }
+:lang(ko) :is(h1, h2) { letter-spacing: -0.04em; line-height: 1.16; }
+:lang(ko) .mark { font-family: 'coolvetica', var(--body); }
 * { box-sizing: border-box; min-width: 0; }
 html { background: var(--bg); }
 ::selection { background: var(--lemon); color: var(--ink); }
@@ -27,21 +33,21 @@ button { font: inherit; color: inherit; border: 0; cursor: pointer; }
 .skip { position: fixed; z-index: 9; top: -60px; left: 16px; padding: 10px 16px; border-radius: 10px; background: var(--text); color: #0e0e0e; }
 .skip:focus { top: 16px; }
 
-/* Buttons. A pill lit from above, with a soft shade at the bottom that clears on hover. White (.key) is for one job per screen; the rest (.soft, .pill) step back in dark. */
+/* Buttons. White glass: a sheen on the upper half, light rising from below (more on hover), bright rims. White (.key) is for one job per screen; the rest (.soft, .pill) step back in dark. */
 .key, .soft, .pill { position: relative; display: inline-flex; align-items: center; justify-content: center; gap: 10px; border-radius: 999px; font-family: var(--display); font-weight: 600; letter-spacing: -0.01em; white-space: nowrap; transition: scale 0.15s var(--move); }
 .key:active, .soft:active, .pill:active { scale: 0.97; }
 .key { --rise: 110%; min-height: 52px; padding: 0 26px; font-size: 17px; }
-.key, #bar.down:not(.there) .pill { color: #0b0c0d; background: radial-gradient(75% var(--rise, 110%) at 50% 130%, #fff, transparent), linear-gradient(#fff 35%, #d5d8de); box-shadow: inset 0 1px #fff, inset 0 -1px #ffffffb3, 0 6px 18px -8px #0008; }
+.key, #bar.down:not(.there) .pill { color: #0b0c0d; background: linear-gradient(#ffffff8c, transparent 50%), radial-gradient(60% var(--rise, 110%) at 50% 120%, #fff, transparent), #e4e8eff0; backdrop-filter: blur(14px) saturate(1.6); box-shadow: inset 0 0 0 0.5px #fff, inset 0 1px #fff, inset 0 -1px #fff, inset 0 8px 14px #71839f3d, 0 10px 26px -14px #000a; }
 @property --rise { syntax: '<percentage>'; inherits: false; initial-value: 110%; }
-.key { transition: scale 0.15s var(--move), --rise 0.35s var(--move); }
-.key:hover { --rise: 260%; }
+.key { transition: scale 0.15s var(--move), --rise 0.35s var(--move), background-color 0.35s; }
+.key:hover { --rise: 185%; background-color: #fff; }
 .key svg, .pill svg { display: block; width: 20px; height: 20px; margin-right: -4px; fill: none; stroke: currentColor; stroke-width: 2.3; stroke-linecap: round; stroke-linejoin: round; }
 .soft, .pill { background: linear-gradient(#ffffff14, transparent), #2b2d31e6; box-shadow: inset 0 1px #ffffff29, inset 0 -1px #ffffff14, 0 4px 4px -2px #0003; }
 .soft { min-height: 48px; padding: 0 22px; font-size: 16px; }
 .soft:hover, .pill:hover { background: linear-gradient(#ffffff1f, transparent), #3a3d42; }
 .soft i, .wait i, .soon i { display: none; }
 /* 아직 받을 수 없으면 버튼처럼 보이지 않게 글만 둔다 */
-.wait, .wait:hover { min-height: 0; padding: 0; font-size: 17px; font-weight: 500; letter-spacing: -0.01em; color: #ffffffc7; background: none; box-shadow: none; }
+.wait, .wait:hover { min-height: 0; padding: 0; font-size: 17px; font-weight: 500; letter-spacing: -0.01em; color: #ffffffc7; background: none; backdrop-filter: none; box-shadow: none; }
 .pill { gap: 6px; height: 40px; padding: 0 16px 0 12px; font-size: 15px; }
 .pill::after { content: ''; position: absolute; inset: -4px 0; }
 .pill svg { width: 17px; height: 17px; margin: 0; }
@@ -49,9 +55,14 @@ button { font: inherit; color: inherit; border: 0; cursor: pointer; }
 .gets:has(.wait) { flex-direction: column; gap: 18px; }
 
 #bar { position: fixed; z-index: 5; inset: 0 0 auto; display: flex; align-items: center; justify-content: space-between; padding: 16px var(--side); pointer-events: none; }
-#bar::before { content: ''; position: absolute; z-index: -1; inset: 0 0 -26px; background: linear-gradient(#0b0c0df2 30%, transparent); opacity: 0; transition: opacity 0.25s; }
+#bar::before { content: ''; position: absolute; z-index: -1; inset: 0 0 -26px; background: linear-gradient(#0b0c0df2 30%, transparent); opacity: 0.75; transition: opacity 0.25s; }
 #bar.down::before { opacity: 1; }
 #bar > * { pointer-events: auto; }
+#bar nav { display: flex; gap: 4px; margin-left: auto; }
+#bar nav a, .lang { display: flex; align-items: center; min-height: 44px; padding: 0 13px; font: 500 15px var(--display); color: #ffffffd9; transition: color 0.15s; }
+#bar nav a:hover, .lang:hover, #bar [aria-current] { color: #fff; }
+.lang { gap: 7px; margin: 0 14px 0 4px; }
+.lang svg, .langs svg { flex: none; width: 17px; height: 17px; fill: none; stroke: currentColor; stroke-width: 1.8; }
 .mark { display: flex; align-items: center; gap: 11px; font: 600 18px var(--display); letter-spacing: -0.02em; min-height: 44px; }
 .mark img { border-radius: 8px; }
 
@@ -159,7 +170,7 @@ button { font: inherit; color: inherit; border: 0; cursor: pointer; }
 .talk .pic img { position: absolute; left: 36px; right: 36px; top: 0; width: calc(100% - 72px); border-radius: 18px 18px 0 0; }
 
 /* 받기 */
-#dawn { position: relative; height: max(100svh, 56.25vw); overflow: hidden; }
+#dawn { position: relative; height: max(100svh, 56.25vw); overflow: clip; }
 #dawn img { position: absolute; top: 7%; width: 100%; height: 100%; object-fit: cover; object-position: 38% 100%; }
 #dawn::after { content: ''; position: absolute; inset: 0; background: linear-gradient(var(--bg) 7%, #0b0c0d66 16%, transparent 30%, transparent 78%, var(--bg) 99%); }
 #last { position: absolute; z-index: 1; inset: 0 var(--side) auto; padding-top: clamp(96px, 13svh, 150px); text-align: center; }
@@ -169,12 +180,21 @@ button { font: inherit; color: inherit; border: 0; cursor: pointer; }
 #cards p { margin-top: 14px; font-size: 16px; line-height: 1.5; }
 #cards small { display: block; font-size: inherit; }
 #cards [data-os]:has(.wait) p { display: none; }
-#get .in { position: relative; padding: 24px var(--side) 90px; max-width: 1080px; margin: 0 auto; }
+#get .in { position: relative; padding: 24px var(--side) clamp(80px, 12vh, 130px); }
 #phone { margin-top: 22px; text-align: center; color: #ffffffc7; }
 #phone button { display: flex; align-items: center; justify-content: center; width: 100%; margin-top: 14px; }
 [hidden] { display: none !important; }
-#first { margin-top: 0; }
-#phone:not([hidden]) + #first { margin-top: 38px; }
+/* What you need, and questions: title left, rows right */
+.pair { display: grid; gap: 26px 60px; padding-top: clamp(70px, 10vh, 120px); scroll-margin-top: 10px; }
+.pair h2 { font-size: clamp(32px, 3.4vw, 52px); }
+@media (min-width: 900px) { .pair { grid-template-columns: 1fr 2fr; } }
+dl { margin: 0; }
+dl, #first { max-width: 1100px; }
+dl div { display: grid; grid-template-columns: minmax(0, 13em) minmax(0, 1fr); gap: 4px 24px; padding: 17px 4px; border-bottom: 1px solid #ffffff1a; }
+dt { font-weight: 600; }
+dd { margin: 0; color: #ffffffb8; }
+.pair p a, .plain main p a { text-decoration: underline; text-decoration-color: #ffffff59; text-underline-offset: 3px; }
+.pair p a:hover, .plain main p a:hover { text-decoration-color: currentColor; }
 details { border-bottom: 1px solid #ffffff1a; }
 summary { display: flex; justify-content: space-between; align-items: center; gap: 16px; padding: 19px 4px; font-weight: 600; cursor: pointer; list-style: none; }
 summary::-webkit-details-marker { display: none; }
@@ -182,13 +202,49 @@ summary::after { content: ''; flex: none; width: 9px; height: 9px; margin-right:
 [open] summary::after { rotate: 225deg; }
 details p { padding: 0 4px 22px; max-width: 44em; color: #ffffffb8; }
 
-footer { padding: 34px var(--side) 48px; border-top: 1px solid var(--line); font-size: 14px; color: var(--dim); }
-footer p:first-child { color: var(--text); font-weight: 600; margin-bottom: 6px; }
+footer { padding: clamp(48px, 7vh, 76px) var(--side) 44px; border-top: 1px solid var(--line); color: var(--dim); font-size: 16px; }
+.cols { display: grid; grid-template-columns: 1fr auto; gap: 32px; }
+.cols nav { display: flex; flex-wrap: wrap; align-content: flex-start; gap: 0 28px; }
+.cols > div { display: flex; flex-direction: column; align-items: flex-start; }
+.cols :is(nav, div) > a:not(.mark), .langs a, .langs span { display: flex; align-items: center; min-height: 36px; transition: color 0.15s; }
+.cols a:hover { color: var(--text); }
+.cols .mark { color: var(--text); margin-top: -10px; }
+.langs { display: flex; align-items: center; gap: 14px; margin-top: 10px; }
+.langs svg { margin-right: -4px; }
+.langs [aria-current] { color: var(--text); }
+.fine { display: grid; gap: 8px; margin-top: clamp(40px, 6vh, 64px); padding-top: 24px; border-top: 1px solid var(--line); font-size: 14px; }
+.fine p { max-width: 80em; }
+
+/* Text pages: terms, privacy, updates, 404 */
+.plain main { min-height: 62svh; max-width: 776px; margin: 0 auto; padding: clamp(120px, 18vh, 180px) var(--side) clamp(80px, 12vh, 130px); }
+.plain #bar::before { opacity: 1; }
+.plain h1 { font-size: clamp(42px, 6vw, 76px); margin-bottom: 26px; }
+.plain main h2 { margin: 46px 0 12px; font-size: 26px; line-height: 1.25; }
+.plain main p, .plain li { color: #ffffffc4; }
+.plain main p + p, .plain ul + p { margin-top: 12px; }
+.plain main .lead { font-size: 21px; color: var(--text); }
+.plain main .date { color: var(--dim); font-size: 16px; }
+.plain main .note { margin: 0 0 30px; padding: 14px 18px; border-radius: 12px; background: var(--w10); font-size: 16px; }
+.plain ul { margin: 10px 0 0; padding-left: 20px; }
+.plain li { padding: 3px 0; }
+.plain .gets { margin-top: 32px; }
+mark { padding: 1px 6px; border-radius: 5px; background: var(--lemon); color: var(--ink); }
+#versions { margin-top: 40px; }
+#versions .soft { margin-top: 24px; }
+#versions article { padding: 30px 0; border-top: 1px solid var(--line); }
+#versions article h2 { margin: 0; font-family: var(--body); font-weight: 600; }
+#versions time { display: block; margin-bottom: 14px; color: var(--dim); font-size: 16px; }
+#versions h3 { margin: 18px 0 4px; font-size: 18px; }
 #toast { position: fixed; z-index: 8; left: 50%; bottom: 28px; max-width: calc(100vw - 32px); width: max-content; padding: 13px 20px; border-radius: 12px; background: #202124; box-shadow: inset 0 1px 0 #ffffff1f, 0 12px 40px #000a; opacity: 0; transform: translate(-50%, 12px); transition: 0.25s; pointer-events: none; }
 #toast.on { opacity: 1; transform: translate(-50%, 0); }
 
 @media (max-width: 1000px) { .angle .pic img { width: 145%; } }
 @media (max-width: 760px) {
+  #bar nav { display: none; }
+  .lang { margin: 0 2px 0 auto; padding: 0 10px; }
+  #bar .lang svg { display: none; }
+  .cols { grid-template-columns: minmax(0, 1fr); }
+  dl div { grid-template-columns: minmax(0, 1fr); }
   #own { grid-template-columns: minmax(0, 1fr); }
   .frame { margin-right: calc(var(--side) * -1); border-radius: 14px 0 0 14px; }
   .frame video { width: 175%; max-width: none; }

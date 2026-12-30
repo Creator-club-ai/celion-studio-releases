@@ -8,6 +8,9 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#0b0c0d">
 <link rel="canonical" href="https://celion.studio/">
+<link rel="alternate" hreflang="en" href="https://celion.studio/">
+<link rel="alternate" hreflang="ko" href="https://celion.studio/ko/">
+<link rel="alternate" hreflang="x-default" href="https://celion.studio/">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://celion.studio/">
 <meta property="og:title" content="Celion Studio">
@@ -23,7 +26,13 @@
 <body>
 <a class="skip" href="#get">Skip to downloads</a>
 <header id="bar">
-  <a href="#top" class="mark"><img src="media/icon.png" alt="" width="32" height="32">Celion Studio</a>
+  <a href="#top" class="mark" aria-label="Celion Studio home"><img src="media/icon.png" alt="" width="32" height="32">Celion Studio</a>
+  <nav aria-label="Main menu">
+    <a href="#previz">Features</a>
+    <a href="#faq">FAQ</a>
+    <a href="updates.html">What’s new</a>
+  </nav>
+  <a class="lang" href="ko/index.html" lang="ko" hreflang="ko"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 2.7 4.2 5.8 4.2 9S15 18.3 12 21c-3-2.7-4.2-5.8-4.200-9S9 5.7 12 3Z"/></svg>한국어</a>
   <a href="#get" class="pill"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="drop" d="M12 4v11m-4.8-4.6L12 15.2l4.8-4.8"/><path d="M5 20h14"/></svg>Download</a>
 </header>
 
@@ -149,42 +158,87 @@
         <div id="cards">
           <div data-os="windows">
             <a class="key" data-get="windows" href="#get"><span>Download for Windows</span><i><svg viewBox="0 0 24 24" aria-hidden="true"><path class="drop" d="M12 4v11m-4.8-4.6L12 15.2l4.8-4.8"/><path d="M5 20h14"/></svg></i></a>
-            <p><span data-needs>Windows 10 or 11, 64-bit. In Korean for now</span><small data-facts></small></p>
+            <p><span>Windows 10 or 11, 64-bit. In Korean for now</span><small data-facts></small></p>
           </div>
           <div data-os="mac">
             <a class="key" data-get="mac" href="#get"><span>Download for Mac</span><i><svg viewBox="0 0 24 24" aria-hidden="true"><path class="drop" d="M12 4v11m-4.8-4.6L12 15.2l4.8-4.8"/><path d="M5 20h14"/></svg></i></a>
-            <p><span data-needs>macOS 14 or later</span><small data-facts></small></p>
+            <p><span>macOS 14 or later, Apple silicon or Intel</span><small data-facts></small></p>
           </div>
         </div>
       </div>
     </div>
     <div class="in">
       <p id="phone" hidden>Celion Studio runs on a computer. Open this page there to install it. <button class="soft" id="copy">Copy link</button></p>
-      <div id="first">
-        <details>
-          <summary>Is the app in English?</summary>
-          <p>Not yet. The app is in Korean for now. The screens on this page show it in translation.</p>
-        </details>
-        <details data-help="windows">
-          <summary>Windows shows a blue warning the first time</summary>
-          <p>The installer isn’t signed yet, so Windows checks with you. Choose “More info”, then “Run anyway”, and the install continues.</p>
-        </details>
-        <details data-help="mac">
-          <summary>macOS blocks the app the first time</summary>
-          <p>Try to open the app once. Then go to System Settings, Privacy &amp; Security, click “Open Anyway” and enter your login password. You only do this once.</p>
-        </details>
-        <details>
-          <summary>What do I need to use Claude or GPT?</summary>
-          <p>Your own Claude or ChatGPT plan. Claude also needs Anthropic’s Claude Code, which the app can install for you. GPT needs nothing extra. You sign in on each company’s own page, and usage counts toward your plan.</p>
-        </details>
-      </div>
+      <section id="needs" class="pair">
+        <h2>What you need</h2>
+        <dl>
+          <div><dt>Windows</dt><dd>Windows 10 or 11, 64-bit</dd></div>
+          <div><dt>Mac</dt><dd>macOS 14 or later, Apple silicon or Intel. The Mac version is still in progress.</dd></div>
+          <div><dt>To chat with AI</dt><dd>Your own Claude or ChatGPT plan. The canvas and storyboard work without one.</dd></div>
+          <div><dt>To make images and videos</dt><dd>Your own Higgsfield or Dreamina account, with credits</dd></div>
+          <div><dt>Connection</dt><dd>Internet, for the AI and for making images and videos</dd></div>
+          <div><dt>App language</dt><dd>Korean for now</dd></div>
+        </dl>
+      </section>
+      <section id="faq" class="pair">
+        <h2>Questions</h2>
+        <div id="first">
+          <details>
+            <summary>Is the app in English?</summary>
+            <p>Not yet. The app is in Korean for now. The screens on this page show it in translation.</p>
+          </details>
+          <details>
+            <summary>Does it run on both Windows and Mac?</summary>
+            <p>Windows comes first. The Mac version is still being made. There is no phone or web version.</p>
+          </details>
+          <details>
+            <summary>What do I need to use Claude or GPT?</summary>
+            <p>Your own Claude or ChatGPT plan. Claude also needs Anthropic’s Claude Code, which the app can install for you. GPT needs nothing extra. You sign in on each company’s own page, and usage counts toward your plan.</p>
+          </details>
+          <details>
+            <summary>Do images and videos cost extra?</summary>
+            <p>Yes. They are made with your own Higgsfield or Dreamina account and use its credits. Your Claude or ChatGPT plan covers the chat, not the images and videos. The app shows the price first, and nothing is made until you approve it.</p>
+          </details>
+          <details>
+            <summary>Where are my films kept?</summary>
+            <p>In a folder on your computer, one per film, as ordinary image, video and mp4 files. What you say to an AI, and the images you make or edit, are sent to the service you chose.</p>
+          </details>
+          <details>
+            <summary>Can I use what I make in paid work?</summary>
+            <p>Celion Studio claims no rights to your films. Whether you can sell an image or video depends on the terms of the service that made it and on your plan there, so check those first.</p>
+          </details>
+          <details data-help="windows">
+            <summary>Windows shows a blue warning the first time</summary>
+            <p>The installer isn’t signed yet, so Windows checks with you. Choose “More info”, then “Run anyway”, and the install continues.</p>
+          </details>
+          <details data-help="mac">
+            <summary>macOS blocks the app the first time</summary>
+            <p>Try to open the app once. Then go to System Settings, Privacy &amp; Security, click “Open Anyway” and enter your login password. You only do this once.</p>
+          </details>
+        </div>
+      </section>
     </div>
   </section>
 </main>
 
 <footer>
-  <p>Celion Studio <span data-version></span></p>
-  <p>The example film “Lemon Thief” and the portraits were made with Seedream and show no real people. The film is those stills set in motion. The chat and prices are examples too. Celion Studio is not affiliated with or endorsed by Anthropic, OpenAI, Higgsfield or Dreamina.</p>
+  <div class="cols">
+    <div>
+      <a href="#top" class="mark"><img src="media/icon.png" alt="" width="32" height="32">Celion Studio</a>
+      <p>A desktop app for making AI films.</p>
+      <p class="langs"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 2.7 4.2 5.8 4.2 9S15 18.3 12 21c-3-2.7-4.2-5.8-4.200-9S9 5.7 12 3Z"/></svg><span aria-current="true">English</span><a href="ko/index.html" lang="ko" hreflang="ko">한국어</a></p>
+    </div>
+    <nav aria-label="Product">
+      <a href="#previz">Features</a>
+      <a href="#get">Download</a>
+      <a href="#faq">FAQ</a>
+      <a href="updates.html">What’s new</a>
+    </nav>
+  </div>
+  <div class="fine">
+    <p>© 2026 Celion Studio <span data-version></span></p>
+    <p>The example film “Lemon Thief” and the portraits were made with Seedream and show no real people. The film is those stills set in motion. The chat and prices are examples too. Celion Studio is not affiliated with or endorsed by Anthropic, OpenAI, Higgsfield or Dreamina.</p>
+  </div>
 </footer>
 <div id="toast" role="status"></div>
 <script src="page.js"></script>
